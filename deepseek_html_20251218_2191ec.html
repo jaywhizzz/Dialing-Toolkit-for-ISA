@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSBO & Expired Scripts</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            min-height: 100vh;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+        }
+        .tagline {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .node {
+            background: #fff;
+            border: 2px solid #3498db;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px auto;
+            width: 90%;
+            max-width: 700px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .node:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+        }
+        .button {
+            display: inline-block;
+            margin: 8px;
+            padding: 12px 20px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+        .button:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.15);
+        }
+        .button.back {
+            background: #7f8c8d;
+        }
+        .button.back:hover {
+            background: #636e72;
+        }
+        .hidden { 
+            display: none; 
+        }
+        .script-text {
+            line-height: 1.6;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+        .objection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .tip-box {
+            background: #e8f4fc;
+            border-left: 4px solid #2ecc71;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .tip-box h4 {
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 8px;
+        }
+        .stat-box {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            text-align: left;
+        }
+        .stat-box h4 {
+            color: #0c5460;
+            margin-bottom: 8px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        @media (max-width: 768px) {
+            .objection-grid {
+                grid-template-columns: 1fr;
+            }
+            .node {
+                width: 95%;
+                padding: 15px;
+            }
+            .button {
+                padding: 10px 15px;
+                margin: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>FSBO & Expired Call Scripts</h1>
+            <p class="tagline">Your professional real estate conversation toolkit</p>
+        </div>
+
+        <div id="home">
+            <div class="node">
+                <h2>Main Menu</h2>
+                <div>
+                    <button class="button" onclick="showSection('fsbo')">FSBO Script</button>
+                    <button class="button" onclick="showSection('expired')">Expired Script</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FSBO Section - UPDATED -->
+        <div id="fsbo" class="hidden">
+            <h2>FSBO Script</h2>
+            
+            <div class="node">
+                <h3>Introduction & Mindset</h3>
+                <div class="script-text">
+                    "Hi there, good [afternoon/morning], this is [Your Name]. I'm a real estate agent here in the area. I saw that you have your house for sale. It looks like you're selling it yourself, right? I just have to give you a call today because I work with a lot of buyers and sellers in the area. I'm just calling to see how things are working out for you."
+                </div>
+                
+                <div class="tip-box">
+                    <h4>🎯 Key FSBO Mindset:</h4>
+                    <ul>
+                        <li><strong>80% of FSBOs list within 3 weeks</strong> - They WILL sell, with or without you</li>
+                        <li><strong>Every FSBO wants to sell</strong> - Don't buy into their "lack of motivation"</li>
+                        <li><strong>Be the solution</strong> - Show them value in paying your commission</li>
+                        <li><strong>Act as if this is your only opportunity</strong> - Now or never mindset</li>
+                    </ul>
+                </div>
+                
+                <div class="stat-box">
+                    <h4>📊 Critical Statistics:</h4>
+                    <ul>
+                        <li><strong>FSBOs sell for 16% less</strong> than agent-listed homes (NAR 2013)</li>
+                        <li><strong>90% of buyers work with agents</strong> - FSBOs only reach 5-10% of market</li>
+                        <li><strong>50% of FSBO sales</strong> are to people they already knew</li>
+                        <li><strong>Only 4% of buyers</strong> are ready, willing, and able</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="node">
+                <h3>Objections Handling</h3>
+                <p>Select an objection to view the response:</p>
+                <div class="objection-grid">
+                    <button class="button" onclick="showRebuttal('fsbo-ob1')">We're not working with agents</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob2')">If you have a buyer, bring them</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob3')">We sold it</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob4')">We're just testing the market</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob5')">We're waiting until [X month]</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob6')">Trying for a few more weeks first</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob7')">I've sold homes before</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob8')">Market is hot, don't need agent</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob9')">Working with friend/agent</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob10')">Renting it instead</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob11')">Taking it off market</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob12')">Already have someone interested</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob13')">Getting plenty of calls</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob14')">Never pay 6% commission</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob15')">Need to find new place first</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob16')">Bad experience with agent</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob17')">Relist with previous agent</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob18')">Want to do it ourselves</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob19')">Not in a hurry</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob20')">Stop calling me!</button>
+                    <!-- NEW FSBO OBJECTIONS -->
+                    <button class="button" onclick="showRebuttal('fsbo-ob21')">I sold 15 properties myself</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob22')">We're very confident we can sell</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob23')">Buyers agents bringing buyers</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob24')">Using flat fee MLS service</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob25')">Market too hot to need agent</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob26')">What's your commission?</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob27')">Already talked to other agents</button>
+                    <button class="button" onclick="showRebuttal('fsbo-ob28')">I know the neighborhood better</button>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>🔥 Key Strategy - Commission First:</h4>
+                    <p>If they sound short or about to hang up, go directly to: <em>"Is the commission the main reason why you decided to sell the house on your own instead of using an agent?"</em> Then follow with: <em>"If I can show you how I can get this property listed and sold for you and you would end up with more money than if you find your own buyer, is that something you'd be interested in looking at?"</em></p>
+                </div>
+            </div>
+
+            <div class="node">
+                <h3>FSBO Presentation Points</h3>
+                <div class="script-text">
+                    <strong>The 7 Problems FSBOs Have (That Cost Them Money):</strong>
+                    <ol>
+                        <li><strong>Lack of Exposure</strong> - Only reaching 5-10% of buyers</li>
+                        <li><strong>Unqualified Buyers</strong> - Dealing with bargain hunters</li>
+                        <li><strong>No Negotiating Skills</strong> - Emotionally involved = poor decisions</li>
+                        <li><strong>Legal Liability</strong> - 98% of lawsuits involve unrepresented parties</li>
+                        <li><strong>Security Concerns</strong> - Strangers in your home</li>
+                        <li><strong>Time Wasters</strong> - Only 4% of buyers are ready, willing, able</li>
+                        <li><strong>Market Timing</strong> - Longer on market = lower price</li>
+                    </ol>
+                </div>
+                
+                <div class="stat-box">
+                    <h4>💡 The Auction Analogy:</h4>
+                    <p>"Have you ever been to an auction or bought on eBay? One bidder = $100 price. Four bidders = higher price. I can create that auction effect for your house by exposing it to 100% of buyers."</p>
+                </div>
+                
+                <div class="tip-box">
+                    <h4>🎭 4 Types of Buyers (Who FSBOs Get):</h4>
+                    <ol>
+                        <li><strong>Investors</strong> - Bargain hunters looking for deals</li>
+                        <li><strong>Lookers/Looky-loos</strong> - Can't afford to buy</li>
+                        <li><strong>Buyers with frozen equity</strong> - Need to sell first (70% of buyers)</li>
+                        <li><strong>The 4%</strong> - Actually ready, willing, and able</li>
+                    </ol>
+                    <p><em>"Agents work with #4. FSBOs get #1-3."</em></p>
+                </div>
+            </div>
+
+            <div class="node">
+                <button class="button back" onclick="showSection('home')">⬅ Back to Main Menu</button>
+            </div>
+        </div>
+
+        <!-- FSBO Rebuttals - UPDATED -->
+        <div id="fsbo-rebuttals">
+            <!-- Objection 1: We're not working with agents -->
+            <div id="fsbo-ob1" class="hidden node">
+                <h3>Response to: "We're not working with agents"</h3>
+                <div class="script-text">
+                    "Totally understand. Most FSBOs I speak with say the same at first — but many change their mind after a few weeks of tire-kickers and no-shows. If anything changes, I'd love to be your backup plan."
+                </div>
+                <div class="tip-box">
+                    <h4>Commission-First Alternative:</h4>
+                    <p>"Is the commission the main reason why you decided to sell the house on your own instead of using an agent? *(Yes)* I completely understand. If I was in your situation and I thought I could sell for the same price an agent could, I'd do it myself too. If I can show you how I can net you more money after paying my commission than you would selling yourself, would that be worth 20 minutes of your time?"</p>
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 2: If you have a buyer, bring them -->
+            <div id="fsbo-ob2" class="hidden node">
+                <h3>Response to: "If you have a buyer, bring them"</h3>
+                <div class="script-text">
+                    "Absolutely — and I'd be happy to do that. But before I waste your time or mine, I'd love to understand your price and timeline better so I know if it's a match."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 3: We sold it -->
+            <div id="fsbo-ob3" class="hidden node">
+                <h3>Response to: "We sold it"</h3>
+                <div class="script-text">
+                    "Congrats! Just to clarify — is it under contract or officially closed? Sometimes deals fall through and I like to be proactive in case it comes back on."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 4: We're just testing the market -->
+            <div id="fsbo-ob4" class="hidden node">
+                <h3>Response to: "We're just testing the market"</h3>
+                <div class="script-text">
+                    "That makes sense — a lot of FSBOs start that way. Have you had many serious buyers yet, or mostly lookers?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 5: We're waiting until [X month] -->
+            <div id="fsbo-ob5" class="hidden node">
+                <h3>Response to: "We're waiting until [X month]"</h3>
+                <div class="script-text">
+                    "Got it. I'll make a note to reach back around [insert 2–3 weeks before timeline]. In the meantime, would you like a market update so you're prepared when the time comes?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 6: We're going to try for a few more weeks first -->
+            <div id="fsbo-ob6" class="hidden node">
+                <h3>Response to: "We're going to try for a few more weeks first"</h3>
+                <div class="script-text">
+                    "I respect that. If it doesn't go the way you hope, I'd love to have a quick conversation about your backup plan so you don't lose momentum."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 7: I've sold homes before, I know what I'm doing -->
+            <div id="fsbo-ob7" class="hidden node">
+                <h3>Response to: "I've sold homes before, I know what I'm doing"</h3>
+                <div class="script-text">
+                    "Sounds like you've got experience, which helps. What kind of marketing are you doing to attract serious buyers beyond just Zillow or Facebook?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 8: The market is hot, I don't need an agent -->
+            <div id="fsbo-ob8" class="hidden node">
+                <h3>Response to: "The market is hot, I don't need an agent"</h3>
+                <div class="script-text">
+                    "It's definitely active — though I'm seeing homes sit longer if pricing or exposure isn't dialed in. Curious, how are you making sure your home stands out?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 9: We're working with a friend/agent already -->
+            <div id="fsbo-ob9" class="hidden node">
+                <h3>Response to: "We're working with a friend/agent already"</h3>
+                <div class="script-text">
+                    "I respect loyalty. Is it a formal agreement, or just informal advice for now? If anything changes, I'd be happy to step in."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 10: We're renting it instead -->
+            <div id="fsbo-ob10" class="hidden node">
+                <h3>Response to: "We're renting it instead"</h3>
+                <div class="script-text">
+                    "Makes sense in this market. Are you locked into a lease, or is this a short-term rental while you decide whether to sell down the line?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 11: We're taking it off the market -->
+            <div id="fsbo-ob11" class="hidden node">
+                <h3>Response to: "We're taking it off the market"</h3>
+                <div class="script-text">
+                    "Sometimes a reset is the best move. If you relist, would you be open to talking about a stronger strategy next time?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 12: We already have someone interested -->
+            <div id="fsbo-ob12" class="hidden node">
+                <h3>Response to: "We already have someone interested"</h3>
+                <div class="script-text">
+                    "That's great — have they submitted an offer yet? Sometimes buyers seem serious until it's time to write a check."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 13: We're getting plenty of calls already -->
+            <div id="fsbo-ob13" class="hidden node">
+                <h3>Response to: "We're getting plenty of calls already"</h3>
+                <div class="script-text">
+                    "FSBOs do get a lot of calls — but are they qualified buyers or mostly agents prospecting you? I might be able to help you separate the real interest from the noise."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 14: We'll never pay 6% commission -->
+            <div id="fsbo-ob14" class="hidden node">
+                <h3>Response to: "We'll never pay 6% commission"</h3>
+                <div class="script-text">
+                    "Understood. Great agents don't always charge 6%, and the goal is to net more — not pay more. If I could show you a way to sell faster and net more than FSBO, would that be worth a quick look?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 15: We need to find a new place first -->
+            <div id="fsbo-ob15" class="hidden node">
+                <h3>Response to: "We need to find a new place first"</h3>
+                <div class="script-text">
+                    "Totally reasonable. Are you planning to buy locally? I can help you time the sale and purchase together to avoid juggling both."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 16: We had a bad experience with an agent -->
+            <div id="fsbo-ob16" class="hidden node">
+                <h3>Response to: "We had a bad experience with an agent"</h3>
+                <div class="script-text">
+                    "Sorry to hear that — not all agents are created equal. What went wrong, if you don't mind sharing? That helps me know how to better support you."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 17: We're going to relist with our previous agent -->
+            <div id="fsbo-ob17" class="hidden node">
+                <h3>Response to: "We're going to relist with our previous agent"</h3>
+                <div class="script-text">
+                    "Good to know. Are you locked in already, or still finalizing that? I only ask because sometimes a second opinion reveals options the first missed."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 18: We just want to do it ourselves -->
+            <div id="fsbo-ob18" class="hidden node">
+                <h3>Response to: "We just want to do it ourselves"</h3>
+                <div class="script-text">
+                    "Totally respect the DIY approach. What's been your biggest challenge so far? Maybe I can offer something helpful, even if you stay FSBO."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 19: We're not in a hurry -->
+            <div id="fsbo-ob19" class="hidden node">
+                <h3>Response to: "We're not in a hurry"</h3>
+                <div class="script-text">
+                    "Sometimes not being rushed gives you negotiating power — but also risks missing the sweet spot. Would you like a quick market trend report to help time it better?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 20: Stop calling me! -->
+            <div id="fsbo-ob20" class="hidden node">
+                <h3>Response to: "Stop calling me!"</h3>
+                <div class="script-text">
+                    "Understood — I won't reach out again. Just know I'm here if things don't work out and you want options."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- NEW FSBO OBJECTIONS -->
+            
+            <!-- Objection 21: I sold 15 properties myself -->
+            <div id="fsbo-ob21" class="hidden node">
+                <h3>Response to: "I sold 15 properties myself"</h3>
+                <div class="script-text">
+                    "That's impressive! You've sold more than many agents in our area. I have no doubt you know what you're doing. The question isn't whether you CAN sell it - it's whether there's a BETTER way to sell it in today's market. If there was a way to net you more money, would you at least want to know about it?"
+                </div>
+                <div class="tip-box">
+                    <h4>Follow-up:</h4>
+                    <p>"You have a first-class home. Why would you want to sell it in a second-class manner? Give me 30 minutes to show you what's different in today's market."</p>
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 22: We're very confident we can sell -->
+            <div id="fsbo-ob22" class="hidden node">
+                <h3>Response to: "We're very confident we can sell"</h3>
+                <div class="script-text">
+                    "I can tell you're confident, and that's great. Confidence is important. The question is: confident about what? Are you confident you can sell it for the highest possible price? Are you confident you're reaching 100% of qualified buyers? Are you confident you're not leaving money on the table? Those are the questions I can help answer."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 23: Buyers agents bringing buyers -->
+            <div id="fsbo-ob23" class="hidden node">
+                <h3>Response to: "Buyers agents are bringing buyers"</h3>
+                <div class="script-text">
+                    "That's great exposure. But here's something to consider: when agents bring buyers to FSBOs, they're doing twice the work for the same commission. They have to handle both the buyer AND the seller side. Which properties do you think they'll prioritize showing? The ones where they do twice the work, or the ones where a listing agent handles half the transaction?"
+                </div>
+                <div class="tip-box">
+                    <h4>Key Insight:</h4>
+                    <p>"Agents show listed properties first because there's less work. Your FSBO is at the bottom of their showing list."</p>
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 24: Using flat fee MLS service -->
+            <div id="fsbo-ob24" class="hidden node">
+                <h3>Response to: "Using flat fee MLS service"</h3>
+                <div class="script-text">
+                    "I understand that approach. Many homeowners start there. The challenge is that these listings are flagged in the MLS as 'limited service' or 'owner will handle.' Agents know they'll be doing twice the work for the same commission. Would you be open to learning how full service gets more showings and better offers?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 25: Market too hot to need agent -->
+            <div id="fsbo-ob25" class="hidden node">
+                <h3>Response to: "Market too hot to need agent"</h3>
+                <div class="script-text">
+                    "You're right, it is a strong market. But even in hot markets, FSBOs sell for 16% less according to NAR studies. Why? Because hot markets attract more bargain hunters looking to 'save the commission.' I can help you navigate that and still come out ahead financially."
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 26: What's your commission? -->
+            <div id="fsbo-ob26" class="hidden node">
+                <h3>Response to: "What's your commission?"</h3>
+                <div class="script-text">
+                    "That's a great question because obviously the commission you pay affects your bottom line. Here's the good news: unless I bring you an offer at a price you're willing to accept, I don't get paid. So my commission is negotiable based on what we accomplish together. More importantly, if I can show you how to net more money after paying my commission than you would selling yourself, wouldn't that conversation be worth having?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 27: Already talked to other agents -->
+            <div id="fsbo-ob27" class="hidden node">
+                <h3>Response to: "Already talked to other agents"</h3>
+                <div class="script-text">
+                    "I'm not surprised - good agents recognize a great opportunity. But here's my question: were any of them able to show you how paying their commission would actually put MORE money in your pocket? That's what I specialize in - showing the financial benefit, not just taking a listing. Would 20 minutes to see that difference be worthwhile?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+            
+            <!-- Objection 28: I know the neighborhood better -->
+            <div id="fsbo-ob28" class="hidden node">
+                <h3>Response to: "I know the neighborhood better"</h3>
+                <div class="script-text">
+                    "You absolutely know your neighborhood better than I do - you live there! But knowing the neighborhood and knowing how to SELL in today's market are two different things. I don't specialize in neighborhoods - I specialize in selling homes for top dollar, no matter where they are. That's what you're looking for, right?"
+                </div>
+                <button class="button back" onclick="showSection('fsbo')">⬅ Back to FSBO</button>
+            </div>
+        </div>
+
+        <!-- Expired Section (unchanged from previous update) -->
+        <div id="expired" class="hidden">
+            <h2>Expired Listing Script</h2>
+            
+            <div class="node">
+                <h3>Introduction & Strategy</h3>
+                <div class="script-text">
+                    "Hi [Name], this is [Your Name]. I'm a real estate agent here in the area. I noticed your house came off the market yesterday, and I'm calling you today because I am confident that I can sell your house. I'd like to meet with you and show you how I can get that done."
+                </div>
+                <div class="tip-box">
+                    <h4>📞 Calling Strategy:</h4>
+                    <ul>
+                        <li><strong>Call early</strong> - Aim to be the first agent (50% of expireds relist within 48 hours)</li>
+                        <li><strong>Mimic & Match</strong> - Mirror their rate of speech, volume, and emotion</li>
+                        <li><strong>Voicemail</strong>: "Hi, this is [Name]. I'm a real estate agent here in the area. I have a couple of quick questions about your house. Please give me a call at [your number]."</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="node">
+                <h3>Objections Handling</h3>
+                <p>Select an objection to view the response:</p>
+                <div class="objection-grid">
+                    <button class="button" onclick="showRebuttal('ex-ob1')">We're not selling anymore</button>
+                    <button class="button" onclick="showRebuttal('ex-ob2')">We're going to relist with previous agent</button>
+                    <button class="button" onclick="showRebuttal('ex-ob3')">We're going to sell it ourselves</button>
+                    <button class="button" onclick="showRebuttal('ex-ob4')">We have nowhere to go if we sell</button>
+                    <button class="button" onclick="showRebuttal('ex-ob5')">We already set appointments with other agents</button>
+                    <button class="button" onclick="showRebuttal('ex-ob6')">We're taking a break from selling</button>
+                    <button class="button" onclick="showRebuttal('ex-ob7')">The market is slow/we'll wait for spring</button>
+                    <button class="button" onclick="showRebuttal('ex-ob8')">We had a bad experience with our agent</button>
+                    <button class="button" onclick="showRebuttal('ex-ob9')">We're going to rent it instead</button>
+                    <button class="button" onclick="showRebuttal('ex-ob10')">We need to renovate first</button>
+                    <button class="button" onclick="showRebuttal('ex-ob11')">You're not local enough</button>
+                    <button class="button" onclick="showRebuttal('ex-ob12')">My friend/relative is in real estate</button>
+                    <button class="button" onclick="showRebuttal('ex-ob13')">Offer fell through</button>
+                    <button class="button" onclick="showRebuttal('ex-ob14')">Taking a break</button>
+                    <button class="button" onclick="showRebuttal('ex-ob15')">Market is slow</button>
+                    <button class="button" onclick="showRebuttal('ex-ob16')">Relist later</button>
+                </div>
+                <div class="tip-box">
+                    <h4>🎯 5-Step Objection Handling:</h4>
+                    <ol>
+                        <li><strong>Listen intently</strong> - Don't formulate response while they talk</li>
+                        <li><strong>Repeat & Approve</strong> - Never disagree, make them feel understood</li>
+                        <li><strong>Ask attention-getting question</strong> - "Can I tell you why that might cost you money?"</li>
+                        <li><strong>Handle the objection</strong></li>
+                        <li><strong>Close</strong> - Always end with appointment request</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="node">
+                <button class="button back" onclick="showSection('home')">⬅ Back to Main Menu</button>
+            </div>
+        </div>
+
+        <!-- Expired Rebuttals (unchanged from previous update) -->
+        <div id="expired-rebuttals">
+            <!-- Objection 1: We're not selling anymore -->
+            <div id="ex-ob1" class="hidden node">
+                <h3>Response to: "We're not selling anymore"</h3>
+                <div class="script-text">
+                    "Okay, so you're just going to leave it off the market then? *(pause)* In that case, when are you thinking that you might put the home back for sale? *(pause)* If you were absolutely confident that your house would sell, would you put it back on the market now?"
+                </div>
+                <div class="tip-box">
+                    <h4>💡 Key Insight:</h4>
+                    <p>This is the #1 expired objection. Many are saying this to end calls but will still sell. Your tone should convey "I'm okay with whatever you decide" to lower defenses.</p>
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 2: We're going to relist with previous agent -->
+            <div id="ex-ob2" class="hidden node">
+                <h3>Response to: "We're going to relist with previous agent"</h3>
+                <div class="script-text">
+                    "I respect loyalty. Have you already signed a contract with them? *(If no:)* Just out of curiosity, what is that agent going to do differently in the next six months that they didn't already do in the last six months?"
+                </div>
+                <div class="tip-box">
+                    <h4>Follow-up if they mention specific changes:</h4>
+                    <p>"Don't you wonder why they didn't do that in the last six months? If you had your home listed with me, it would already be sold and we wouldn't be having this conversation."</p>
+                    <h4>Follow-up if they say "more of the same":</h4>
+                    <p>"Wouldn't you agree that the same agent doing the same thing would produce the same results?"</p>
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 3: We're going to sell it ourselves -->
+            <div id="ex-ob3" class="hidden node">
+                <h3>Response to: "We're going to sell it ourselves"</h3>
+                <div class="script-text">
+                    "I understand your thinking. The truth is, you couldn't do much worse than your previous agent, right? What's the worst that could happen? It's not going to sell. You're in no different situation than you're in right now. If you felt that by hiring an experienced agent, you'd actually net more money than selling it yourself, would you consider working with an agent?"
+                </div>
+                <div class="tip-box">
+                    <h4>Alternative Approach:</h4>
+                    <p>"The fact that you're saying you're thinking of selling it yourself tells me you still want to get this property sold. Before you make that decision, let me stop by for 20-30 minutes to show you what I do differently. Then you can decide what's best for you."</p>
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 4: We have nowhere to go if we sell -->
+            <div id="ex-ob4" class="hidden node">
+                <h3>Response to: "We have nowhere to go if we sell"</h3>
+                <div class="script-text">
+                    "I completely understand that concern - it's one of the biggest hurdles for sellers. I specialize in helping sellers who are also buying. I can help coordinate the sale of your current home with the purchase of your next one to make this a smooth transition. Would you be open to learning how we can synchronize these transactions?"
+                </div>
+                <div class="tip-box">
+                    <h4>Probing Questions:</h4>
+                    <ul>
+                        <li>"When were you thinking you'd be moving to, had you been able to sell?"</li>
+                        <li>"What's the main reason for moving?"</li>
+                        <li>"How important is making this move to you?"</li>
+                    </ul>
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 5: We already set appointments with other agents -->
+            <div id="ex-ob5" class="hidden node">
+                <h3>Response to: "We already set appointments with other agents"</h3>
+                <div class="script-text">
+                    "That's great - you're clearly serious about selling. When you hire an agent, you want to make sure you're hiring the best one to sell your home for the most money possible. Let me stop by for just 20-30 minutes. At the end of our meeting, you'll have all the information you need to make the best decision - whether that's with me or another agent."
+                </div>
+                <div class="tip-box">
+                    <h4>⚠️ Prevention:</h4>
+                    <p>Call earlier! This objection often comes when you're not among the first agents to contact them. 50% of expireds relist within 48 hours.</p>
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 6: We're taking a break from selling -->
+            <div id="ex-ob6" class="hidden node">
+                <h3>Response to: "We're taking a break from selling"</h3>
+                <div class="script-text">
+                    "I understand - the process can be exhausting. Sometimes a reset is the best move. When you're ready to relist, would you be open to talking about a stronger strategy? I'd be happy to provide a market update so you're prepared when the time comes."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 7: The market is slow/we'll wait for spring -->
+            <div id="ex-ob7" class="hidden node">
+                <h3>Response to: "The market is slow/we'll wait for spring"</h3>
+                <div class="script-text">
+                    "That's a smart approach to timing. Would you be open to a no-obligation consultation now so when the market improves, you'll have a proven strategy ready to go? This way, you can hit the ground running when the timing is right."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 8: We had a bad experience with our agent -->
+            <div id="ex-ob8" class="hidden node">
+                <h3>Response to: "We had a bad experience with our agent"</h3>
+                <div class="script-text">
+                    "I'm sorry to hear that - not all agents are created equal. What went wrong, if you don't mind sharing? That helps me understand how to better support you and ensure we don't repeat those same mistakes."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 9: We're going to rent it instead -->
+            <div id="ex-ob9" class="hidden node">
+                <h3>Response to: "We're going to rent it instead"</h3>
+                <div class="script-text">
+                    "Makes sense in this market. Are you locked into a lease, or is this a short-term rental while you decide whether to sell down the line? I can help you evaluate whether renting or selling makes more financial sense for your situation."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 10: We need to renovate first -->
+            <div id="ex-ob10" class="hidden node">
+                <h3>Response to: "We need to renovate first"</h3>
+                <div class="script-text">
+                    "I understand wanting to maximize your sale price. Before you invest time and money into renovations, would you be open to me showing you which updates actually provide a return on investment? Sometimes what sellers think needs improvement isn't what buyers care about most."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 11: You're not local enough -->
+            <div id="ex-ob11" class="hidden node">
+                <h3>Response to: "You're not local enough"</h3>
+                <div class="script-text">
+                    "I completely understand your perspective. You might think, 'Why hire someone whose office isn't nearby when there are so many local agents?' Can I share with you why that might actually cost you money? Local agents only work with buyers who have already decided to buy in your area. Those buyers will see your property regardless of who lists it. I specialize in attracting buyers from outside your immediate area, expanding your pool of potential buyers."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 12: My friend/relative is in real estate -->
+            <div id="ex-ob12" class="hidden node">
+                <h3>Response to: "My friend/relative is in real estate"</h3>
+                <div class="script-text">
+                    "I appreciate loyalty to friends and family. Almost every seller I work with knows someone in real estate. When you hire an agent, you want to make sure you're hiring the best person to sell your home for the most money possible. That may or may not be your friend. Let me stop by for 20-30 minutes to show you what I do differently. Then you can make an informed decision."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 13: Offer fell through -->
+            <div id="ex-ob13" class="hidden node">
+                <h3>Response to: "Offer fell through"</h3>
+                <div class="script-text">
+                    "That's frustrating when that happens. Did the financing fall through, or was it something else? This is exactly why having an experienced agent can help navigate these challenges and keep deals together."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 14: Taking a break -->
+            <div id="ex-ob14" class="hidden node">
+                <h3>Response to: "Taking a break"</h3>
+                <div class="script-text">
+                    "I understand. The market can feel overwhelming. Wouldn't it help to see what went wrong and how to fix it?"
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 15: Market is slow -->
+            <div id="ex-ob15" class="hidden node">
+                <h3>Response to: "Market is slow"</h3>
+                <div class="script-text">
+                    "I understand your concern about timing. Even in slower markets, proper pricing and marketing can still get homes sold. Would you be open to seeing what strategies work in today's market conditions?"
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+            
+            <!-- Objection 16: Relist later -->
+            <div id="ex-ob16" class="hidden node">
+                <h3>Response to: "Relist later"</h3>
+                <div class="script-text">
+                    "That makes sense. When you do, wouldn't it be smart to know the strategy that will actually get it sold? I can help you prepare so you're ready when the timing is right."
+                </div>
+                <button class="button back" onclick="showSection('expired')">⬅ Back to Expired</button>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Real Estate Scripts Toolkit - Professional Objection Handling</p>
+        </div>
+    </div>
+
+    <script>
+        function showSection(sectionId) {
+            // Hide all main sections
+            document.querySelectorAll('#home, #fsbo, #expired').forEach(div => {
+                div.classList.add('hidden');
+            });
+            
+            // Hide all rebuttals
+            document.querySelectorAll('#fsbo-rebuttals > div, #expired-rebuttals > div').forEach(div => {
+                div.classList.add('hidden');
+            });
+            
+            // Show the requested section
+            document.getElementById(sectionId).classList.remove('hidden');
+        }
+
+        function showRebuttal(rebuttalId) {
+            // Hide FSBO and Expired sections
+            document.getElementById('fsbo').classList.add('hidden');
+            document.getElementById('expired').classList.add('hidden');
+            document.getElementById('home').classList.add('hidden');
+            
+            // Hide all rebuttals
+            document.querySelectorAll('#fsbo-rebuttals > div, #expired-rebuttals > div').forEach(div => {
+                div.classList.add('hidden');
+            });
+            
+            // Show the requested rebuttal
+            document.getElementById(rebuttalId).classList.remove('hidden');
+        }
+
+        function showSubRebuttal(subId) {
+            // Hide all FSBO sub-rebuttals
+            document.querySelectorAll('[id^="fsbo-ob1"]').forEach(div => {
+                div.classList.add('hidden');
+            });
+            
+            // Show the requested sub-rebuttal
+            document.getElementById(subId).classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
